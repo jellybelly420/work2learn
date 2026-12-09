@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Inbox - Gmail</title></head><body>
+<div role="main">
+  <div class="adn">
+    <div class="bar"><span role="link" id="tm">Translate message</span></div>
+    <div class="a3s" id="body">
+      <div>Hi Li,</div>
+      <div>Could you share the preliminary results before Friday so that we can align on the ablation plan for the camera-ready version?</div>
+      <div>Thanks, Anna</div>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('tm').addEventListener('click', () => setTimeout(() => {
+  document.getElementById('body').innerHTML = '<div>李你好，</div><div>你能在周五之前分享初步结果吗？这样我们可以就最终版本的消融实验计划达成一致。</div><div>谢谢，Anna</div>';
+  document.getElementById('tm').textContent = 'View original message';
+}, 600));
+</script>
+</body></html>

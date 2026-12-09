@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Work2Learn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header>
+  <h1>Work2Learn</h1>
+  <nav>
+    <button data-tab="today" class="active">今日记录</button>
+    <button data-tab="review">生词背诵 <span id="due-count" class="pill"></span></button>
+    <button data-tab="lesson">英语陪练</button>
+    <button data-tab="history">历史</button>
+    <button data-tab="settings">设置</button>
+  </nav>
+</header>
+<main>
+  <section id="today" class="tab active">
+    <div class="toolbar">
+      <input type="date" id="day" />
+      <span id="today-summary" class="muted"></span>
+      <span class="grow"></span>
+      <button id="extract" class="primary">从这些记录抽取生词</button>
+    </div>
+    <p id="extract-status" class="status"></p>
+    <ul id="records" class="records"></ul>
+    <p id="records-empty" class="empty">这一天还没有记录。浏览时点击 X 的“翻译帖子”、用沉浸式翻译、Chrome 网页翻译，或选中文字后右键“Work2Learn：记录这段”，都会自动记在这里。</p>
+  </section>
+
+  <section id="review" class="tab">
+    <div id="card-area">
+      <div id="card" class="card">
+        <div class="front">
+          <div class="word"><span id="c-word"></span> <button id="c-say" class="icon" title="朗读">🔊</button></div>
+          <div id="c-ipa" class="muted"></div>
+          <blockquote id="c-example"></blockquote>
+        </div>
+        <div class="back" hidden>
+          <div><span id="c-pos" class="muted"></span> <strong id="c-zh"></strong></div>
+          <div id="c-def"></div>
+          <div id="c-example-zh" class="muted"></div>
+          <div id="c-source" class="muted small"></div>
+        </div>
+      </div>
+      <div id="show-row" class="row"><button id="show" class="primary">显示答案（空格）</button></div>
+      <div id="grade-row" class="row" hidden>
+        <button data-grade="0" class="g0">忘了 1</button>
+        <button data-grade="1" class="g1">模糊 2</button>
+        <button data-grade="2" class="g2">记得 3</button>
+        <button data-grade="3" class="g3">简单 4</button>
+      </div>
+      <div class="row"><button id="known" class="link">我早就认识，不用背</button></div>
+    </div>
+    <p id="review-done" class="empty" hidden>今天的生词都背完了 🎉 去“英语陪练”把它们用起来吧。</p>
+    <p id="review-progress" class="muted center"></p>
+  </section>
+
+  <section id="lesson" class="tab">
+    <div class="toolbar">
+      <button id="lesson-start" class="primary">开始今天的课程</button>
+      <span id="lesson-clock" class="muted"></span>
+      <span class="grow"></span>
+      <label class="muted"><input type="checkbox" id="speak-toggle" /> 朗读老师的话</label>
+      <button id="lesson-end">结束并总结</button>
+    </div>
+    <div id="chat" class="chat"></div>
+    <form id="composer" class="composer">
+      <button type="button" id="mic" class="icon big" title="按住说话 / 点击开始">🎤</button>
+      <textarea id="input" rows="2" placeholder="用英语回答（可以点 🎤 说话；Enter 发送，Shift+Enter 换行）"></textarea>
+      <button id="send" class="primary">发送</button>
+    </form>
+    <p id="lesson-status" class="status"></p>
+    <div id="lesson-summary"></div>
+  </section>
+
+  <section id="history" class="tab">
+    <ul id="lessons" class="records"></ul>
+  </section>
+
+  <section id="settings" class="tab">
+    <form id="settings-form" class="settings">
+      <label>Claude API Key <input name="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" /></label>
+      <p class="muted small">只保存在这台电脑的浏览器里，仅用于调用 Claude API。到 console.anthropic.com 创建。</p>
+      <label>模型
+        <select name="model">
+          <option value="claude-opus-5-5">Claude Opus 5.5（默认，效果最好）</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5（更便宜）</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5（最便宜）</option>
+        </select>
+      </label>
+      <label>研究领域 <input name="field" placeholder="例如：computational biology" /></label>
+      <label>英语水平描述 <input name="level" /></label>
+      <label>每节课时长（分钟） <input name="lessonMinutes" type="number" min="10" max="120" /></label>
+      <label>每天新词上限 <input name="newPerDay" type="number" min="0" max="200" /></label>
+      <label class="check"><input name="captureEnabled" type="checkbox" /> 自动记录翻译</label>
+      <details><summary class="muted">高级</summary>
+        <label>API Base URL（留空即官方） <input name="baseURL" placeholder="https://api.anthropic.com" /></label>
+      </details>
+      <div class="row"><button class="primary">保存</button><span id="settings-status" class="status"></span></div>
+    </form>
+    <div class="row">
+      <button id="export">导出全部数据（JSON）</button>
+      <label class="button">导入<input id="import" type="file" accept="application/json" hidden /></label>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

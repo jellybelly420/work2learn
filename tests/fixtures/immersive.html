@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A long article</title></head><body>
+<article id="a">
+  <p>Reproducibility requires that the full training configuration be released alongside the paper.</p>
+  <p>We observed that the gains vanish once the evaluation set is deduplicated against the training corpus.</p>
+  <p>Short.</p>
+</article>
+<script>
+const ZH = {
+  'Reproducibility requires that the full training configuration be released alongside the paper.': '可复现性要求将完整的训练配置与论文一同发布。',
+  'We observed that the gains vanish once the evaluation set is deduplicated against the training corpus.': '我们观察到，一旦评测集针对训练语料去重，这些提升就消失了。',
+  'Short.': '短。',
+  'Reviewers asked whether the baseline was tuned with the same hyperparameter budget.': '审稿人询问基线是否使用了相同的超参数调优预算。',
+};
+function translate(p) {
+  // mimic Immersive Translate's DOM
+  p.insertAdjacentHTML('beforeend', '<font class="notranslate immersive-translate-target-wrapper" data-immersive-translate-translation-element-mark="1"><br><font class="notranslate immersive-translate-target-translation-theme-none immersive-translate-target-translation-block-wrapper" data-immersive-translate-translation-element-mark="1"><font class="notranslate immersive-translate-target-inner" data-immersive-translate-translation-element-mark="1">' + ZH[p.textContent.trim()] + '</font></font></font>');
+}
+setTimeout(() => document.querySelectorAll('p').forEach(translate), 500);
+// a paragraph further down gets translated later, as if the user scrolled
+setTimeout(() => {
+  const p = document.createElement('p');
+  p.textContent = 'Reviewers asked whether the baseline was tuned with the same hyperparameter budget.';
+  document.getElementById('a').appendChild(p);
+  translate(p);
+}, 1500);
+</script>
+</body></html>
