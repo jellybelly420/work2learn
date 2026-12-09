@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Nothing to see</title></head><body>
+<article>
+  <p>This page has an English paragraph that is long enough to count as prose for the detector.</p>
+  <button id="reply">Reply</button>
+  <button id="settings">Translation settings</button>
+</article>
+<script>
+document.getElementById('settings').addEventListener('click', () => {
+  const d = document.createElement('div'); d.textContent = 'Target language: English'; document.querySelector('article').appendChild(d);
+});
+</script>
+</body></html>

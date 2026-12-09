@@ -1,0 +1,26 @@
+{
+  "name": "work2learn",
+  "version": "1.0.0",
+  "description": "Turn what you translate into daily English practice",
+  "scripts": {
+    "vendor": "esbuild scripts/vendor-entry.js --bundle --format=esm --platform=browser --minify --outfile=extension/vendor/anthropic.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.js",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jellybelly420/work2learn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jellybelly420/work2learn/issues"
+  },
+  "homepage": "https://github.com/jellybelly420/work2learn#readme",
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2"
+  },
+  "type": "module",
+  "private": true
+}
