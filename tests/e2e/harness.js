@@ -71,12 +71,15 @@ export async function start() {
 
   const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'w2l-'));
   const ctx = await chromium.launchPersistentContext(userDir, {
-    executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
+    // Branded Google Chrome ignores --load-extension (since v137); use Chromium or Chrome for Testing.
+    executablePath: process.env.CHROME_PATH || chromium.executablePath(),
     headless: false,
     args: ['--headless=new', '--no-proxy-server', `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
   });
   let [sw] = ctx.serviceWorkers();
-  if (!sw) sw = await ctx.waitForEvent('serviceworker');
+  if (!sw) sw = await ctx.waitForEvent('serviceworker', { timeout: 20000 }).catch(() => {
+    throw new Error('Extension did not load. Use Chromium or Chrome for Testing (set CHROME_PATH); branded Chrome ignores --load-extension.');
+  });
   const extId = new URL(sw.url()).host;
   const records = () => sw.evaluate(async () => (await chrome.storage.local.get('records')).records || []);
   const cards = () => sw.evaluate(async () => (await chrome.storage.local.get('cards')).cards || {});

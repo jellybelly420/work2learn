@@ -46,7 +46,7 @@ npm test            # 单元测试 + 在真实 Chrome 里加载插件的端到�
 npm run vendor      # 升级 @anthropic-ai/sdk 后重新打包 extension/vendor/anthropic.js
 ```
 
-端到端测试（`tests/e2e`）会启动一个本地网页服务器和一个假的 Claude API，用模拟 X、Gmail、沉浸式翻译、Chrome 翻译的页面验证记录功能，然后走一遍“抽词 → 背诵 → 上课 → 总结”的完整流程。需要本机有 Chrome，路径可用 `CHROME_PATH` 指定。
+端到端测试（`tests/e2e`）会启动一个本地网页服务器和一个假的 Claude API，用模拟 X、Gmail、沉浸式翻译、Chrome 翻译的页面验证记录功能，然后走一遍“抽词 → 背诵 → 上课 → 总结”的完整流程。默认使用 Playwright 的 Chromium（先运行 `npx playwright-core install chromium`），也可用 `CHROME_PATH` 指定 Chrome for Testing。正式版 Google Chrome 不能用命令行加载插件，所以不能用于测试。
 
 ### 结构
 

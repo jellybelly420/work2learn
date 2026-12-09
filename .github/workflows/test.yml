@@ -1,12 +1,18 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
       - run: npm run test:unit
-      - run: CHROME_PATH=$(which google-chrome) npm run test:e2e
+      # Branded Google Chrome can't load unpacked extensions from the command line; use Playwright's Chromium.
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run test:e2e
